@@ -1,0 +1,114 @@
+/* Container */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--admin-space-4);
+  border-top: 1px solid var(--admin-border);
+  background: var(--admin-surface);
+}
+
+/* Info Text */
+.info {
+  font-size: var(--admin-font-size-sm);
+  color: var(--admin-text-secondary);
+}
+
+.bold {
+  font-weight: var(--admin-font-weight-semibold);
+  color: var(--admin-text-primary);
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-2);
+}
+
+/* Navigation Buttons */
+.navButton {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  padding: var(--admin-space-2);
+  color: var(--admin-text-primary);
+  cursor: pointer;
+  border-radius: var(--admin-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  width: 32px;
+  height: 32px;
+}
+
+.navButton:hover:not(:disabled) {
+  background: var(--admin-bg-subtle);
+  border-color: var(--admin-primary);
+}
+
+.navButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Pages Container */
+.pages {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-1);
+}
+
+/* Page Buttons */
+.pageButton {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  padding: var(--admin-space-2) var(--admin-space-3);
+  color: var(--admin-text-primary);
+  cursor: pointer;
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-size-sm);
+  font-weight: var(--admin-font-weight-medium);
+  min-width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.pageButton:hover {
+  background: var(--admin-bg-subtle);
+  border-color: var(--admin-primary);
+}
+
+.pageButtonActive {
+  background: var(--admin-primary);
+  border-color: var(--admin-primary);
+  color: white;
+}
+
+.pageButtonActive:hover {
+  background: var(--admin-primary-hover);
+  border-color: var(--admin-primary-hover);
+}
+
+/* Ellipsis */
+.ellipsis {
+  padding: var(--admin-space-2) var(--admin-space-1);
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-font-size-sm);
+  user-select: none;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .container {
+    flex-direction: column;
+    gap: var(--admin-space-3);
+  }
+
+  .info {
+    font-size: var(--admin-font-size-xs);
+  }
+}

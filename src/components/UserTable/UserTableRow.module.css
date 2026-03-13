@@ -1,0 +1,64 @@
+/* Table Row */
+.row {
+  border-bottom: 1px solid var(--admin-border);
+  transition: background-color 0.15s ease;
+}
+
+.row:hover {
+  background-color: var(--admin-bg-subtle);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+/* Table Cells */
+.td {
+  padding: var(--admin-space-4);
+  font-size: var(--admin-font-size-sm);
+  color: var(--admin-text-primary);
+  vertical-align: middle;
+}
+
+.tdName {
+  padding: var(--admin-space-4);
+  vertical-align: middle;
+}
+
+.tdActions {
+  padding: var(--admin-space-4);
+  text-align: right;
+  vertical-align: middle;
+  width: 80px;
+}
+
+/* Name Cell */
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-3);
+}
+
+.nameInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-1);
+}
+
+.name {
+  font-weight: var(--admin-font-weight-medium);
+  color: var(--admin-text-primary);
+  font-size: var(--admin-font-size-sm);
+}
+
+/* Email */
+.email {
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-font-size-sm);
+}
+
+/* Last Active */
+.lastActive {
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-font-size-sm);
+}

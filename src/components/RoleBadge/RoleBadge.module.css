@@ -1,0 +1,48 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--admin-radius-full);
+  font-weight: var(--admin-font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  transition: all var(--admin-transition-fast);
+}
+
+/* Sizes */
+.sm {
+  padding: var(--admin-space-1) var(--admin-space-2);
+  font-size: 10px;
+}
+
+.md {
+  padding: var(--admin-space-1) var(--admin-space-3);
+  font-size: var(--admin-text-xs);
+}
+
+/* Role Colors */
+.admin {
+  background-color: var(--admin-role-admin-bg);
+  color: var(--admin-role-admin);
+}
+
+.manager {
+  background-color: var(--admin-role-manager-bg);
+  color: var(--admin-role-manager);
+}
+
+.supervisor {
+  background-color: var(--admin-role-supervisor-bg);
+  color: var(--admin-role-supervisor);
+}
+
+.user {
+  background-color: var(--admin-role-user-bg);
+  color: var(--admin-role-user);
+}
+
+/* Hover Effect (optional - for clickable badges) */
+.badge:hover {
+  transform: scale(1.05);
+}

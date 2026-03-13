@@ -1,0 +1,48 @@
+{
+  "name": "chat-bot",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "seed-db": "tsx scripts/seed-db.ts",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run",
+    "test:unit": "vitest run --config vitest.config.ts",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:all": "npm run test:unit && npm run test:integration",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:debug": "playwright test --debug",
+    "emulator:start": "firebase emulators:start --only firestore,auth",
+    "emulator:start:test": "firebase emulators:start --only firestore,auth --import=./emulator-data",
+    "emulator:export": "firebase emulators:export ./emulator-data",
+    "emulator:import": "firebase emulators:start --import=./emulator-data"
+  },
+  "dependencies": {
+    "firebase": "^12.10.0",
+    "preact": "^10.27.2",
+    "preact-router": "^4.1.2"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.0",
+    "@playwright/test": "^1.58.2",
+    "@preact/preset-vite": "^2.10.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/preact": "^3.2.4",
+    "@types/node": "^24.10.1",
+    "@vitest/ui": "^4.1.0",
+    "dotenv": "^17.3.1",
+    "firebase-tools": "^15.10.0",
+    "happy-dom": "^20.8.4",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vite-plugin-svgr": "^4.5.0",
+    "vitest": "^4.1.0"
+  }
+}

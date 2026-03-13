@@ -1,0 +1,75 @@
+.indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-space-2);
+  font-weight: var(--admin-font-medium);
+}
+
+/* Sizes */
+.sm {
+  font-size: var(--admin-text-xs);
+}
+
+.sm .dot {
+  width: 6px;
+  height: 6px;
+}
+
+.md {
+  font-size: var(--admin-text-sm);
+}
+
+.md .dot {
+  width: 8px;
+  height: 8px;
+}
+
+/* Dot */
+.dot {
+  border-radius: var(--admin-radius-full);
+  flex-shrink: 0;
+  transition: all var(--admin-transition-fast);
+}
+
+/* Label */
+.label {
+  white-space: nowrap;
+}
+
+/* Status Colors */
+.active {
+  color: var(--admin-status-active);
+}
+
+.active .dot {
+  background-color: var(--admin-status-active);
+  box-shadow: 0 0 0 2px var(--admin-status-active-bg);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.inactive {
+  color: var(--admin-status-inactive);
+}
+
+.inactive .dot {
+  background-color: var(--admin-status-inactive);
+}
+
+.suspended {
+  color: var(--admin-status-suspended);
+}
+
+.suspended .dot {
+  background-color: var(--admin-status-suspended);
+  box-shadow: 0 0 0 2px var(--admin-status-suspended-bg);
+}
+
+/* Pulse animation for active status */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

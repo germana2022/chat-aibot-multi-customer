@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // TEMPORARY RULES FOR SEEDING ONLY
+    // This allows unrestricted access to seed the database
+    // MUST BE REPLACED WITH firestore.rules AFTER SEEDING
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

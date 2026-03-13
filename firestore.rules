@@ -1,0 +1,79 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function belongsToCustomer(customerId) {
+      return isAuthenticated() && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.customerId == customerId;
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      // Allow users to read their own profile OR users from the same customer
+      allow read: if isAuthenticated() && (
+        isOwner(userId) ||
+        resource.data.customerId == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.customerId
+      );
+      
+      allow create, update: if isAuthenticated() && isOwner(userId);
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // Conversations collection
+    match /conversations/{conversationId} {
+      allow read: if isAuthenticated() && 
+                     belongsToCustomer(resource.data.customerId) &&
+                     isOwner(resource.data.userId);
+      
+      allow create: if isAuthenticated() && 
+                       belongsToCustomer(request.resource.data.customerId) &&
+                       isOwner(request.resource.data.userId);
+      
+      allow update: if isAuthenticated() && 
+                       belongsToCustomer(resource.data.customerId) &&
+                       isOwner(resource.data.userId);
+      
+      allow delete: if isAuthenticated() && 
+                       belongsToCustomer(resource.data.customerId) &&
+                       isOwner(resource.data.userId);
+    }
+    
+    // Messages collection
+    match /messages/{messageId} {
+      allow read: if isAuthenticated() && 
+                     belongsToCustomer(resource.data.customerId);
+      
+      allow create: if isAuthenticated() && 
+                       belongsToCustomer(request.resource.data.customerId);
+      
+      allow update: if isAuthenticated() && 
+                       belongsToCustomer(resource.data.customerId) &&
+                       isOwner(resource.data.userId);
+      
+      allow delete: if isAuthenticated() && 
+                       belongsToCustomer(resource.data.customerId) &&
+                       isOwner(resource.data.userId);
+    }
+    
+    // Customers collection (admin access)
+    match /customers/{customerId} {
+      allow read: if isAuthenticated() && belongsToCustomer(customerId);
+      allow write: if false; // Only backend can write
+    }
+    
+    // Roles collection (read-only for authenticated users)
+    match /roles/{roleId} {
+      allow read: if isAuthenticated();
+      allow write: if false; // Only backend can write
+    }
+  }
+}

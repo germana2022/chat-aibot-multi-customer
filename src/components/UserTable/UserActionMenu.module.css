@@ -1,0 +1,113 @@
+/* Container */
+.container {
+  position: relative;
+  display: inline-block;
+}
+
+/* Menu Button */
+.menuButton {
+  background: none;
+  border: none;
+  padding: var(--admin-space-2);
+  color: var(--admin-text-secondary);
+  cursor: pointer;
+  border-radius: var(--admin-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.menuButton:hover {
+  background: var(--admin-bg-subtle);
+  color: var(--admin-text-primary);
+}
+
+.menuButton:active {
+  transform: scale(0.95);
+}
+
+.menuButton[aria-expanded="true"] {
+  background: var(--admin-bg-subtle);
+  color: var(--admin-text-primary);
+}
+
+/* Dropdown Menu */
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--admin-space-1));
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-md);
+  box-shadow: var(--admin-shadow-lg);
+  min-width: 180px;
+  z-index: 1000;
+  padding: var(--admin-space-2);
+  animation: slideDown 0.15s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Menu Items */
+.menuItem {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: var(--admin-space-2) var(--admin-space-3);
+  text-align: left;
+  font-size: var(--admin-font-size-sm);
+  font-weight: var(--admin-font-weight-medium);
+  color: var(--admin-text-primary);
+  cursor: pointer;
+  border-radius: var(--admin-radius-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-2);
+  transition: all 0.15s ease;
+}
+
+.menuItem:hover {
+  background: var(--admin-bg-subtle);
+}
+
+.menuItem svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* Warning Item */
+.menuItemWarning {
+  color: var(--admin-warning-text);
+}
+
+.menuItemWarning:hover {
+  background: var(--admin-warning-bg);
+  color: var(--admin-warning-text);
+}
+
+/* Danger Item */
+.menuItemDanger {
+  color: var(--admin-danger-text);
+}
+
+.menuItemDanger:hover {
+  background: var(--admin-danger-bg);
+  color: var(--admin-danger-text);
+}
+
+/* Menu Divider */
+.menuDivider {
+  height: 1px;
+  background: var(--admin-border);
+  margin: var(--admin-space-2) 0;
+}

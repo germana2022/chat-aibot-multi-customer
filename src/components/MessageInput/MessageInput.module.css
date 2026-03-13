@@ -1,0 +1,128 @@
+.inputSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 80px 20px;
+  flex-shrink: 0;
+}
+
+.inputBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: 14px 14px 14px 20px;
+  box-shadow: var(--shadow-input);
+  min-height: 67px;
+}
+
+.attachBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: opacity 0.15s;
+}
+
+.attachBtn:hover {
+  opacity: 0.7;
+}
+
+.attachIcon {
+  width: 12px;
+  height: 20px;
+  color: var(--color-text-muted);
+}
+
+.inputField {
+  flex: 1;
+  font-size: var(--font-size-lg);
+  font-weight: 400;
+  color: var(--color-text-muted);
+  background: none;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: var(--font-family);
+  line-height: 1.5;
+}
+
+.inputField::placeholder {
+  color: var(--color-text-muted);
+}
+
+.sendBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-primary);
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s;
+}
+
+.sendBtn:hover {
+  background-color: var(--color-bg-primary-hover);
+}
+
+.sendIcon {
+  width: 82px;
+  height: 40px;
+}
+
+/* ── Footer Row ──────────────────────────────────────── */
+.footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.disclaimer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.infoIcon {
+  width: 12px;
+  height: 12px;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.disclaimerText {
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footerAction {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: -0.28px;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: color 0.15s;
+}
+
+.footerAction:hover {
+  color: var(--color-text-primary);
+}

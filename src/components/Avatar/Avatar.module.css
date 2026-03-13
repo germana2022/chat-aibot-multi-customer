@@ -1,0 +1,79 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--admin-radius-full);
+  font-weight: var(--admin-font-semibold);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Sizes */
+.sm {
+  width: 32px;
+  height: 32px;
+  font-size: var(--admin-text-xs);
+}
+
+.md {
+  width: 40px;
+  height: 40px;
+  font-size: var(--admin-text-sm);
+}
+
+.lg {
+  width: 48px;
+  height: 48px;
+  font-size: var(--admin-text-base);
+}
+
+.xl {
+  width: 64px;
+  height: 64px;
+  font-size: var(--admin-text-lg);
+}
+
+/* Color Variants */
+.colorPrimary {
+  background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-primary-dark) 100%);
+  color: var(--admin-text-white);
+}
+
+.colorSecondary {
+  background: linear-gradient(135deg, #6B7280 0%, #4B5563 100%);
+  color: var(--admin-text-white);
+}
+
+.colorSuccess {
+  background: linear-gradient(135deg, var(--admin-success) 0%, #059669 100%);
+  color: var(--admin-text-white);
+}
+
+.colorWarning {
+  background: linear-gradient(135deg, var(--admin-warning) 0%, #D97706 100%);
+  color: var(--admin-text-white);
+}
+
+.colorError {
+  background: linear-gradient(135deg, var(--admin-error) 0%, #DC2626 100%);
+  color: var(--admin-text-white);
+}
+
+/* Image */
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Initials */
+.initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  letter-spacing: -0.02em;
+}

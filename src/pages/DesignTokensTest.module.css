@@ -1,0 +1,155 @@
+/* Color Swatch */
+.colorSwatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-2);
+}
+
+/* Role Badges */
+.badgeAdmin {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--admin-space-1) var(--admin-space-3);
+  background-color: var(--admin-role-admin-bg);
+  color: var(--admin-role-admin);
+  border-radius: var(--admin-radius-full);
+  font-size: var(--admin-text-xs);
+  font-weight: var(--admin-font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badgeManager {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--admin-space-1) var(--admin-space-3);
+  background-color: var(--admin-role-manager-bg);
+  color: var(--admin-role-manager);
+  border-radius: var(--admin-radius-full);
+  font-size: var(--admin-text-xs);
+  font-weight: var(--admin-font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badgeEditor {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--admin-space-1) var(--admin-space-3);
+  background-color: var(--admin-role-editor-bg);
+  color: var(--admin-role-editor);
+  border-radius: var(--admin-radius-full);
+  font-size: var(--admin-text-xs);
+  font-weight: var(--admin-font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badgeViewer {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--admin-space-1) var(--admin-space-3);
+  background-color: var(--admin-role-viewer-bg);
+  color: var(--admin-role-viewer);
+  border-radius: var(--admin-radius-full);
+  font-size: var(--admin-text-xs);
+  font-weight: var(--admin-font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Status Indicators */
+.statusActive,
+.statusInactive,
+.statusSuspended {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-space-2);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+}
+
+.statusActive {
+  color: var(--admin-status-active);
+}
+
+.statusInactive {
+  color: var(--admin-status-inactive);
+}
+
+.statusSuspended {
+  color: var(--admin-status-suspended);
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--admin-radius-full);
+  background-color: currentColor;
+}
+
+/* Buttons */
+.buttonPrimary {
+  background-color: var(--admin-primary);
+  color: var(--admin-text-white);
+  padding: var(--admin-space-2) var(--admin-space-4);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--admin-transition-fast);
+}
+
+.buttonPrimary:hover {
+  background-color: var(--admin-primary-hover);
+}
+
+.buttonSecondary {
+  background-color: var(--admin-bg-tertiary);
+  color: var(--admin-text-primary);
+  padding: var(--admin-space-2) var(--admin-space-4);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--admin-transition-fast);
+}
+
+.buttonSecondary:hover {
+  background-color: var(--admin-border-medium);
+}
+
+.buttonOutline {
+  background-color: transparent;
+  color: var(--admin-text-primary);
+  padding: var(--admin-space-2) var(--admin-space-4);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  border: 1px solid var(--admin-border-medium);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.buttonOutline:hover {
+  background-color: var(--admin-bg-hover);
+  border-color: var(--admin-border-dark);
+}
+
+.buttonDanger {
+  background-color: var(--admin-error);
+  color: var(--admin-text-white);
+  padding: var(--admin-space-2) var(--admin-space-4);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--admin-transition-fast);
+}
+
+.buttonDanger:hover {
+  background-color: #DC2626;
+}
