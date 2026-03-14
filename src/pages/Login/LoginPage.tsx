@@ -89,7 +89,7 @@ export function LoginPage(): JSX.Element {
           <div class={styles.fieldGroup}>
             <div class={styles.fieldLabelRow}>
               <label class={styles.fieldLabel} for="password">Password</label>
-              <a href="#" class={styles.forgotLink}>Forgot password?</a>
+              <a href="/forgot-password" class={styles.forgotLink}>Forgot password?</a>
             </div>
             <div class={styles.inputWrap}>
               <LockIcon class={styles.inputIcon} />

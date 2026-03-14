@@ -259,4 +259,7 @@ For issues and questions:
 
 ---
 
+For Fake email server
+docker run -d -p 1025:1025 -p 8025:8025 mailhog/mailhog
+
 Built with ❤️ using Preact, TypeScript, and Firebase

@@ -82,5 +82,10 @@ service cloud.firestore {
       allow read: if isAuthenticated();
       allow write: if isAuthenticated(); // Admin-only enforced client-side (same pattern as users/customers)
     }
+
+    // Password reset tokens — Cloud Functions (Admin SDK) only
+    match /password_reset_tokens/{tokenId} {
+      allow read, write: if false;
+    }
   }
 }

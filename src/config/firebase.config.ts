@@ -4,6 +4,8 @@ import { getFirestore } from 'firebase/firestore';
 import type { Firestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import type { Auth } from 'firebase/auth';
+import { getFunctions } from 'firebase/functions';
+import type { Functions } from 'firebase/functions';
 
 // Load environment variables for Node.js environment (e.g., seed scripts)
 if (typeof process !== 'undefined' && process.env) {
@@ -83,17 +85,23 @@ export const db: Firestore = getFirestore(app);
 export const auth: Auth = getAuth(app);
 
 /**
+ * Initialize Firebase Functions
+ */
+export const functions: Functions = getFunctions(app);
+
+/**
  * Connect to Firebase Emulators (for testing)
  */
 if (getEnv('FIRESTORE_EMULATOR_HOST') || getEnv('VITE_USE_EMULATOR') === 'true') {
   const { connectFirestoreEmulator } = await import('firebase/firestore');
   const { connectAuthEmulator } = await import('firebase/auth');
-  
+  const { connectFunctionsEmulator } = await import('firebase/functions');
+
   try {
     const firestoreHost = getEnv('FIRESTORE_EMULATOR_HOST') || '127.0.0.1:8080';
     const [host, portStr] = firestoreHost.split(':');
     const port = parseInt(portStr || '8080', 10);
-    
+
     connectFirestoreEmulator(db, host, port);
     console.log(`✅ Connected to Firestore emulator at ${host}:${port}`);
   } catch (error: any) {
@@ -101,7 +109,7 @@ if (getEnv('FIRESTORE_EMULATOR_HOST') || getEnv('VITE_USE_EMULATOR') === 'true')
       console.warn('Failed to connect to Firestore emulator:', error);
     }
   }
-  
+
   try {
     const authHost = getEnv('FIREBASE_AUTH_EMULATOR_HOST') || 'http://127.0.0.1:9099';
     connectAuthEmulator(auth, authHost, { disableWarnings: true });
@@ -109,6 +117,15 @@ if (getEnv('FIRESTORE_EMULATOR_HOST') || getEnv('VITE_USE_EMULATOR') === 'true')
   } catch (error: any) {
     if (!error.message?.includes('already been called')) {
       console.warn('Failed to connect to Auth emulator:', error);
+    }
+  }
+
+  try {
+    connectFunctionsEmulator(functions, '127.0.0.1', 5001);
+    console.log('✅ Connected to Functions emulator at 127.0.0.1:5001');
+  } catch (error: any) {
+    if (!error.message?.includes('already been called')) {
+      console.warn('Failed to connect to Functions emulator:', error);
     }
   }
 }

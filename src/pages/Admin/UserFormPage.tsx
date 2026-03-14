@@ -6,6 +6,7 @@ import { RoleMultiSelect } from '../../components/RoleMultiSelect/RoleMultiSelec
 import { UserService } from '../../services/userService';
 import { CustomerService } from '../../services/customerService';
 import { RoleService } from '../../services/roleService';
+import { PasswordResetService } from '../../services/passwordResetService';
 import { useAuth } from '../../contexts/AuthContext';
 import type { Customer } from '../../types/customer.types';
 import type { Role } from '../../types/role.types';
@@ -46,6 +47,8 @@ export function UserFormPage({ id }: UserFormPageProps): JSX.Element {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [resetLinkSending, setResetLinkSending] = useState(false);
+  const [resetLinkStatus, setResetLinkStatus] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<FormData>({
     name: '',
@@ -123,6 +126,19 @@ export function UserFormPage({ id }: UserFormPageProps): JSX.Element {
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSendResetLink = async () => {
+    setResetLinkSending(true);
+    setResetLinkStatus(null);
+    try {
+      await PasswordResetService.requestPasswordReset(formData.email);
+      setResetLinkStatus('Reset link sent. Check the user\'s email.');
+    } catch {
+      setResetLinkStatus('Failed to send reset link. Please try again.');
+    } finally {
+      setResetLinkSending(false);
+    }
   };
 
   const handleSubmit = async (e: Event) => {
@@ -435,6 +451,27 @@ export function UserFormPage({ id }: UserFormPageProps): JSX.Element {
                   <p className={styles.noteText}>
                     Password must contain at least 8 characters. The user can change it after first login.
                   </p>
+                </div>
+              )}
+
+              {/* Security card (edit only) */}
+              {isEdit && (
+                <div className={styles.securityCard}>
+                  <h2 className={styles.sectionTitle}>Security</h2>
+                  <p className={styles.noteText}>
+                    Password can only be changed via the password reset flow.
+                  </p>
+                  <button
+                    type="button"
+                    className={styles.resetLinkButton}
+                    onClick={handleSendResetLink}
+                    disabled={resetLinkSending}
+                  >
+                    {resetLinkSending ? 'Sending...' : 'Send Password Reset Link'}
+                  </button>
+                  {resetLinkStatus && (
+                    <span className={styles.resetLinkStatus}>{resetLinkStatus}</span>
+                  )}
                 </div>
               )}
             </div>

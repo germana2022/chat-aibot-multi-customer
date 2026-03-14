@@ -12,6 +12,8 @@ import { RoleManagementPage } from './pages/Admin/RoleManagementPage';
 import { RoleFormPage } from './pages/Admin/RoleFormPage';
 import { ForbiddenPage } from './pages/Forbidden/ForbiddenPage';
 import { DesignTokensTest } from './pages/DesignTokensTest';
+import { ForgotPasswordPage } from './pages/ForgotPassword/ForgotPasswordPage';
+import { ResetPasswordPage } from './pages/ResetPassword/ResetPasswordPage';
 import type { RoleName } from './types/role.types';
 import { hasAnyRole } from './utils/authorization';
 import './app.css';
@@ -48,6 +50,8 @@ export function App(): JSX.Element {
     <AuthProvider>
       <Router>
         <LoginPage path="/" />
+        <ForgotPasswordPage path="/forgot-password" />
+        <ResetPasswordPage path="/reset-password" />
         <ProtectedRoute path="/chat" component={ChatPage} allowedRoles={['Admin', 'Manager', 'Supervisor', 'Common User']} />
         <ProtectedRoute path="/admin/users" component={UserManagementPage} allowedRoles={['Admin']} />
         <ProtectedRoute path="/admin/users/create" component={UserFormPage} allowedRoles={['Admin']} />

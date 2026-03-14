@@ -359,6 +359,45 @@
   margin: 0;
 }
 
+/* ── Sidebar: Security Card ──────────────────────────── */
+.securityCard {
+  background-color: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-light);
+  border-radius: var(--admin-radius-xl);
+  padding: var(--admin-space-5) var(--admin-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-3);
+}
+
+.resetLinkButton {
+  height: 36px;
+  padding: 0 var(--admin-space-4);
+  border: 1px solid var(--admin-primary);
+  border-radius: var(--admin-radius-md);
+  background-color: var(--admin-bg-primary);
+  color: var(--admin-primary);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  width: 100%;
+}
+
+.resetLinkButton:hover:not(:disabled) {
+  background-color: var(--admin-primary-light);
+}
+
+.resetLinkButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.resetLinkStatus {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-text-secondary);
+}
+
 /* ── Form Actions ─────────────────────────────────────── */
 .formActions {
   display: flex;
