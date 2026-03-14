@@ -72,7 +72,6 @@
   background-color: var(--admin-bg-primary);
   border: 1px solid var(--admin-border-light);
   border-radius: var(--admin-radius-xl);
-  overflow: hidden;
 }
 
 .cardHeader {

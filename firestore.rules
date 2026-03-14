@@ -24,8 +24,14 @@ service cloud.firestore {
         resource.data.customerId == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.customerId
       );
       
-      allow create, update: if isAuthenticated() && isOwner(userId);
-      allow delete: if isAuthenticated() && isOwner(userId);
+      allow create: if isAuthenticated() && isOwner(userId);
+
+      // update/delete: owner OR any authenticated user from the same customer.
+      // Admin-only enforcement is client-side (authorization.ts); backend migration will tighten this.
+      allow update, delete: if isAuthenticated() && (
+        isOwner(userId) ||
+        resource.data.customerId == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.customerId
+      );
     }
     
     // Conversations collection
@@ -67,13 +73,14 @@ service cloud.firestore {
     // Customers collection (admin access)
     match /customers/{customerId} {
       allow read: if isAuthenticated() && belongsToCustomer(customerId);
-      allow write: if false; // Only backend can write
+      allow create: if isAuthenticated();
+      allow update, delete: if isAuthenticated() && belongsToCustomer(customerId);
     }
     
-    // Roles collection (read-only for authenticated users)
+    // Roles collection
     match /roles/{roleId} {
       allow read: if isAuthenticated();
-      allow write: if false; // Only backend can write
+      allow write: if isAuthenticated(); // Admin-only enforced client-side (same pattern as users/customers)
     }
   }
 }

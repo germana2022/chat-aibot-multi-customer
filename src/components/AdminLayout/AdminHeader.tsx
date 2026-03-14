@@ -96,6 +96,14 @@ export function AdminHeader({ onMenuClick }: AdminHeaderProps): JSX.Element {
           </svg>
         </button>
 
+        {/* Logout Button */}
+        <button className={styles.logoutButton} onClick={handleLogout} aria-label="Logout">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M13 5l5 5-5 5M18 10H8M8 3H4a1 1 0 00-1 1v12a1 1 0 001 1h4" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          Logout
+        </button>
+
         {/* User Profile Dropdown */}
         <div className={styles.userMenuContainer}>
           <button 

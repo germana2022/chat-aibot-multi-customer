@@ -42,7 +42,7 @@ export interface UserDocument {
 export interface UserWithRoles extends Omit<User, 'roleIds'> {
   roles: Array<{
     id: string;
-    name: RoleName;
+    name: string;
   }>;
 }
 
@@ -75,7 +75,7 @@ export interface UpdateUserData {
 export interface UserSession {
   user: User;
   customerName: string;
-  roleNames: RoleName[];
+  roleNames: string[];
   permissions: string[];
 }
 

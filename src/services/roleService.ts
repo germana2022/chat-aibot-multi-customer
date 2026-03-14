@@ -5,7 +5,7 @@
  */
 
 import { roleRepository } from '../data/firestore';
-import type { Role, RoleName, Permission, CreateRoleData, UpdateRoleData } from '../types';
+import type { Role, Permission, CreateRoleData, UpdateRoleData } from '../types';
 
 export class RoleService {
   /**
@@ -25,7 +25,7 @@ export class RoleService {
   /**
    * Get role by name
    */
-  static async getRoleByName(name: RoleName): Promise<Role | null> {
+  static async getRoleByName(name: string): Promise<Role | null> {
     return await roleRepository.getRoleByName(name);
   }
 
@@ -47,7 +47,7 @@ export class RoleService {
   /**
    * Get role names from role IDs
    */
-  static async getRoleNames(roleIds: string[]): Promise<RoleName[]> {
+  static async getRoleNames(roleIds: string[]): Promise<string[]> {
     const roles = await this.getRolesByIds(roleIds);
     return roles.map(role => role.name);
   }

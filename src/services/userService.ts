@@ -5,18 +5,64 @@
  * Note: Authentication is handled by AuthService.
  */
 
+import { initializeApp, deleteApp } from 'firebase/app';
+import { getAuth, createUserWithEmailAndPassword, connectAuthEmulator } from 'firebase/auth';
+import { getFirestore, collection, doc, setDoc, serverTimestamp, connectFirestoreEmulator } from 'firebase/firestore';
 import { userRepository } from '../data/firestore';
 import { RoleService } from './roleService';
-import type { 
-  User, 
-  UserWithRoles, 
-  UserSession, 
-  CreateUserData, 
+import { firebaseConfig } from '../config/firebase.config';
+import type {
+  User,
+  UserWithRoles,
+  UserSession,
+  CreateUserData,
   UpdateUserData,
-  RoleName 
+  RoleName
 } from '../types';
 
 export class UserService {
+  /**
+   * Create a new user (Auth + Firestore profile) without affecting the current admin session.
+   * Uses a secondary Firebase app to avoid signing out the current user.
+   */
+  static async createUser(data: CreateUserData): Promise<User> {
+    const secondaryApp = initializeApp(firebaseConfig, `admin-create-${Date.now()}`);
+    const secondaryAuth = getAuth(secondaryApp);
+    const secondaryDb = getFirestore(secondaryApp);
+
+    if (import.meta.env.VITE_USE_EMULATOR === 'true') {
+      connectAuthEmulator(secondaryAuth, 'http://127.0.0.1:9099', { disableWarnings: true });
+      connectFirestoreEmulator(secondaryDb, '127.0.0.1', 8080);
+    }
+
+    try {
+      const credential = await createUserWithEmailAndPassword(secondaryAuth, data.email, data.password);
+      const uid = credential.user.uid;
+      const now = new Date();
+
+      await setDoc(doc(collection(secondaryDb, 'users'), uid), {
+        email: data.email,
+        name: data.name,
+        customerId: data.customerId,
+        roleIds: data.roleIds,
+        isActive: data.isActive ?? true,
+        createdAt: serverTimestamp(),
+      });
+
+      return {
+        id: uid,
+        email: data.email,
+        name: data.name,
+        customerId: data.customerId,
+        roleIds: data.roleIds,
+        isActive: data.isActive ?? true,
+        createdAt: now,
+      };
+    } finally {
+      await deleteApp(secondaryApp);
+    }
+  }
+
   /**
    * Create user profile (called after Firebase Auth user creation)
    */

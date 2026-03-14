@@ -1,5 +1,6 @@
 import type { JSX } from 'preact';
 import { useState, useEffect } from 'preact/hooks';
+import { route } from 'preact-router';
 import { AdminLayout } from '../../components/AdminLayout';
 import { UserTable } from '../../components/UserTable';
 import { Pagination } from '../../components/Pagination';
@@ -96,9 +97,7 @@ export function UserManagementPage(): JSX.Element {
 
   // Action handlers
   const handleEdit = (user: User) => {
-    console.log('Edit user:', user);
-    // TODO: Open edit modal (Phase 5)
-    alert(`Edit user: ${user.name}\n\nThis will open a modal in Phase 5!`);
+    route(`/admin/users/edit/${user.id}`);
   };
 
   const handleDeactivate = async (user: User) => {
@@ -222,7 +221,7 @@ export function UserManagementPage(): JSX.Element {
         <div className={styles.contentCard}>
           <div className={styles.cardHeader}>
             <h2 className="admin-heading-2">User Management</h2>
-            <button className={styles.addButton}>
+            <button className={styles.addButton} onClick={() => route('/admin/users/create')}>
               + Add New User
             </button>
           </div>

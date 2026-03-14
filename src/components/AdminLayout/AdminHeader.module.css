@@ -150,6 +150,26 @@
   border: 2px solid var(--admin-bg-primary);
 }
 
+/* Logout Button */
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-2);
+  padding: var(--admin-space-2) var(--admin-space-3);
+  border: 1px solid var(--admin-error);
+  background: none;
+  color: var(--admin-error);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  cursor: pointer;
+  border-radius: var(--admin-radius-md);
+  transition: all var(--admin-transition-fast);
+}
+
+.logoutButton:hover {
+  background-color: var(--admin-error-bg);
+}
+
 /* User Menu */
 .userMenuContainer {
   position: relative;

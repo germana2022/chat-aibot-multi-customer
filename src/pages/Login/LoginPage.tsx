@@ -26,8 +26,8 @@ export function LoginPage(): JSX.Element {
       const response = await AuthService.login({ email, password });
       
       if (response.success) {
-        // Navigate to chat page
-        route('/chat');
+        const isAdmin = response.userSession?.roleNames.includes('Admin');
+        route(isAdmin ? '/admin/users' : '/chat');
       } else {
         setError(response.error || 'Login failed. Please try again.');
       }

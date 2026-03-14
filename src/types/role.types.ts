@@ -13,21 +13,22 @@ export type RoleName = 'Admin' | 'Manager' | 'Supervisor' | 'Common User';
 /**
  * Permission types that can be granted to roles
  */
-export type Permission = 
+export type Permission =
   | 'read'
-  | 'write' 
+  | 'write'
   | 'delete'
   | 'manage_users'
   | 'manage_customers'
   | 'manage_conversations'
-  | 'view_analytics';
+  | 'view_analytics'
+  | 'configure_system';
 
 /**
  * Role entity stored in Firestore
  */
 export interface Role {
   id: string;
-  name: RoleName;
+  name: string;
   permissions: Permission[];
   level: number; // Hierarchy: 1=Admin (highest), 2=Manager, 3=Supervisor, 4=Common User
   description?: string;
@@ -42,7 +43,7 @@ export interface RoleDocument extends Role {}
  * Data required to create a new role
  */
 export interface CreateRoleData {
-  name: RoleName;
+  name: string;
   permissions: Permission[];
   level: number;
   description?: string;
@@ -52,7 +53,7 @@ export interface CreateRoleData {
  * Data for updating a role
  */
 export interface UpdateRoleData {
-  name?: RoleName;
+  name?: string;
   permissions?: Permission[];
   level?: number;
   description?: string;

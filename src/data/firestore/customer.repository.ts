@@ -4,7 +4,8 @@
  * Manages customer (tenant) data in Firestore.
  */
 
-import { serverTimestamp } from 'firebase/firestore';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { db } from '../../config/firebase.config';
 import { BaseRepository } from './base.repository';
 import { convertTimestamps } from './utils';
 import type { 
@@ -27,11 +28,21 @@ class CustomerRepository extends BaseRepository<CustomerDocument> {
       name: data.name,
       isActive: data.isActive ?? true,
       createdAt: serverTimestamp(),
-      settings: data.settings,
+      ...(data.settings !== undefined && { settings: data.settings }),
     };
 
-    const doc = await this.create(customerData as any);
-    return this.convertToCustomer(doc);
+    // Use addDoc directly to avoid the getDoc re-read in BaseRepository.create(),
+    // which would fail because the new document ID won't match the user's customerId
+    // in the belongsToCustomer() security rule.
+    const docRef = await addDoc(collection(db, this.collectionName), customerData);
+
+    return {
+      id: docRef.id,
+      name: data.name,
+      isActive: data.isActive ?? true,
+      createdAt: new Date(),
+      settings: data.settings,
+    };
   }
 
   /**

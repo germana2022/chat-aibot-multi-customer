@@ -3,7 +3,6 @@
   background: var(--admin-surface);
   border-radius: var(--admin-radius-lg);
   border: 1px solid var(--admin-border);
-  overflow: hidden;
 }
 
 /* Table */

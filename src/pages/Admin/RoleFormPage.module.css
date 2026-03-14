@@ -1,0 +1,373 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-5);
+  max-width: 860px;
+}
+
+/* ── Page Header ─────────────────────────────────────── */
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--admin-space-4);
+}
+
+.pageHeaderLeft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-1);
+}
+
+.breadcrumb {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-text-tertiary);
+  letter-spacing: 0.02em;
+}
+
+.pageTitle {
+  font-size: var(--admin-text-2xl);
+  font-weight: var(--admin-font-bold);
+  color: var(--admin-text-primary);
+  margin: 0;
+}
+
+/* ── Cards ───────────────────────────────────────────── */
+.formCard {
+  background-color: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-light);
+  border-radius: var(--admin-radius-xl);
+}
+
+.cardBody {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--admin-space-8);
+  padding: var(--admin-space-6);
+}
+
+.cardLeft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-2);
+}
+
+.cardTitle {
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-semibold);
+  color: var(--admin-text-primary);
+  margin: 0;
+}
+
+.cardDescription {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-text-tertiary);
+  line-height: var(--admin-leading-relaxed);
+  margin: 0;
+}
+
+.cardRight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-4);
+}
+
+/* ── Form Fields ─────────────────────────────────────── */
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-2);
+}
+
+.label {
+  font-size: var(--admin-text-xs);
+  font-weight: var(--admin-font-semibold);
+  color: var(--admin-text-tertiary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.input {
+  height: 40px;
+  padding: 0 var(--admin-space-3);
+  border: 1px solid var(--admin-border-medium);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-text-sm);
+  color: var(--admin-text-primary);
+  background-color: var(--admin-bg-primary);
+  transition: border-color var(--admin-transition-fast), box-shadow var(--admin-transition-fast);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input::placeholder {
+  color: var(--admin-text-tertiary);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 3px var(--admin-primary-light);
+}
+
+.inputError {
+  border-color: var(--admin-error);
+}
+
+.inputError:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.textarea {
+  padding: var(--admin-space-2) var(--admin-space-3);
+  border: 1px solid var(--admin-border-medium);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-text-sm);
+  color: var(--admin-text-primary);
+  background-color: var(--admin-bg-primary);
+  resize: vertical;
+  transition: border-color var(--admin-transition-fast), box-shadow var(--admin-transition-fast);
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  line-height: var(--admin-leading-normal);
+}
+
+.textarea::placeholder {
+  color: var(--admin-text-tertiary);
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 3px var(--admin-primary-light);
+}
+
+/* ── Permission Selector ─────────────────────────────── */
+.permissionsArea {
+  min-height: 40px;
+}
+
+.selectedChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--admin-space-2);
+  align-items: center;
+}
+
+.permissionChipSelected {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px var(--admin-space-2) 3px var(--admin-space-3);
+  border-radius: var(--admin-radius-full);
+  font-size: var(--admin-text-xs);
+  font-weight: var(--admin-font-medium);
+  background-color: var(--admin-primary-light);
+  color: var(--admin-primary);
+}
+
+.chipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: none;
+  background: none;
+  color: var(--admin-primary);
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 50%;
+  transition: background-color var(--admin-transition-fast);
+}
+
+.chipRemove:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ── Dropdown ────────────────────────────────────────── */
+.dropdownWrapper {
+  position: relative;
+}
+
+.addPermissionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-space-1);
+  padding: 3px var(--admin-space-3);
+  border: 1px dashed var(--admin-border-medium);
+  border-radius: var(--admin-radius-full);
+  background: none;
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-text-xs);
+  font-weight: var(--admin-font-medium);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  white-space: nowrap;
+}
+
+.addPermissionButton:hover {
+  border-color: var(--admin-primary);
+  color: var(--admin-primary);
+}
+
+.dropdownArrow {
+  flex-shrink: 0;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 50;
+  min-width: 200px;
+  background-color: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-light);
+  border-radius: var(--admin-radius-lg);
+  box-shadow: var(--admin-shadow-lg);
+  overflow: hidden;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--admin-space-2) var(--admin-space-4);
+  cursor: pointer;
+  transition: background-color var(--admin-transition-fast);
+}
+
+.dropdownItem:hover {
+  background-color: var(--admin-bg-secondary);
+}
+
+.dropdownItemLabel {
+  font-size: var(--admin-text-sm);
+  color: var(--admin-text-primary);
+}
+
+.dropdownCheckbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--admin-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dropdownEmpty {
+  padding: var(--admin-space-3) var(--admin-space-4);
+  font-size: var(--admin-text-sm);
+  color: var(--admin-text-tertiary);
+}
+
+/* ── Error messages ──────────────────────────────────── */
+.errorMessage {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-error);
+}
+
+.formBanner {
+  background-color: rgba(239, 68, 68, 0.08);
+  border-left: 3px solid var(--admin-error);
+  color: #b91c1c;
+  padding: var(--admin-space-3) var(--admin-space-4);
+  font-size: var(--admin-text-sm);
+  border-radius: 0 var(--admin-radius-md) var(--admin-radius-md) 0;
+}
+
+/* ── Form Actions ─────────────────────────────────────── */
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--admin-space-3);
+  padding-top: var(--admin-space-2);
+}
+
+.cancelButton {
+  height: 38px;
+  padding: 0 var(--admin-space-4);
+  border: 1px solid var(--admin-border-medium);
+  border-radius: var(--admin-radius-md);
+  background-color: var(--admin-bg-primary);
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.cancelButton:hover {
+  border-color: var(--admin-text-secondary);
+  color: var(--admin-text-primary);
+}
+
+.submitButton {
+  height: 38px;
+  padding: 0 var(--admin-space-5);
+  border: none;
+  border-radius: var(--admin-radius-md);
+  background-color: var(--admin-primary);
+  color: var(--admin-text-white);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: var(--admin-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--admin-shadow-sm);
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ── Loading / Error States ──────────────────────────── */
+.loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--admin-space-12);
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--admin-border-light);
+  border-top-color: var(--admin-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorText {
+  color: #b91c1c;
+  font-size: var(--admin-text-sm);
+  margin: 0;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .cardBody {
+    grid-template-columns: 1fr;
+    gap: var(--admin-space-4);
+  }
+
+  .formActions {
+    flex-direction: column-reverse;
+  }
+
+  .cancelButton,
+  .submitButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -5,12 +5,11 @@
  */
 
 import { BaseRepository } from './base.repository';
-import type { 
-  Role, 
-  RoleDocument, 
-  CreateRoleData, 
+import type {
+  Role,
+  RoleDocument,
+  CreateRoleData,
   UpdateRoleData,
-  RoleName 
 } from '../../types/role.types';
 
 class RoleRepository extends BaseRepository<RoleDocument> {
@@ -42,7 +41,7 @@ class RoleRepository extends BaseRepository<RoleDocument> {
   /**
    * Get role by name
    */
-  async getRoleByName(name: RoleName): Promise<Role | null> {
+  async getRoleByName(name: string): Promise<Role | null> {
     const results = await this.queryDocuments([
       { field: 'name', operator: '==', value: name }
     ], { limitCount: 1 });

@@ -1,0 +1,506 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-6);
+  max-width: 1100px;
+}
+
+/* ── Page Header ─────────────────────────────────────── */
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--admin-space-4);
+  flex-wrap: wrap;
+}
+
+.pageHeaderLeft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-1);
+}
+
+.breadcrumb {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-text-tertiary);
+  letter-spacing: 0.02em;
+}
+
+.pageTitle {
+  font-size: var(--admin-text-2xl);
+  font-weight: var(--admin-font-bold);
+  color: var(--admin-text-primary);
+  margin: 0;
+}
+
+.pageHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-3);
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-space-1);
+  background: none;
+  border: none;
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-text-sm);
+  cursor: pointer;
+  padding: var(--admin-space-1) var(--admin-space-2);
+  border-radius: var(--admin-radius-md);
+  transition: all var(--admin-transition-fast);
+}
+
+.backButton:hover {
+  color: var(--admin-primary);
+  background-color: var(--admin-primary-light);
+}
+
+/* ── Form Layout ─────────────────────────────────────── */
+.formLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--admin-space-6);
+  align-items: start;
+}
+
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-5);
+}
+
+/* ── Cards ───────────────────────────────────────────── */
+.formCard {
+  background-color: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-light);
+  border-radius: var(--admin-radius-xl);
+}
+
+.section {
+  padding: var(--admin-space-5) var(--admin-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-4);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-2);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-semibold);
+  color: var(--admin-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.sectionIcon {
+  color: var(--admin-primary);
+  flex-shrink: 0;
+}
+
+/* ── Onboarding decorative card ──────────────────────── */
+.onboardingCard {
+  background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 50%, #2563eb 100%);
+  border-radius: var(--admin-radius-xl);
+  padding: var(--admin-space-5);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-3);
+}
+
+.onboardingHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-2);
+}
+
+.onboardingTitle {
+  font-size: var(--admin-text-base);
+  font-weight: var(--admin-font-semibold);
+}
+
+.onboardingSubtitle {
+  font-size: var(--admin-text-sm);
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+  line-height: var(--admin-leading-normal);
+}
+
+.onboardingFeature {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-2);
+  font-size: var(--admin-text-sm);
+  color: rgba(255, 255, 255, 0.9);
+  padding-top: var(--admin-space-2);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ── Form Fields ─────────────────────────────────────── */
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-2);
+}
+
+.label {
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  color: var(--admin-text-primary);
+}
+
+.helperText {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-text-tertiary);
+  margin-top: 2px;
+}
+
+.input {
+  height: 40px;
+  padding: 0 var(--admin-space-3);
+  border: 1px solid var(--admin-border-medium);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-text-sm);
+  color: var(--admin-text-primary);
+  background-color: var(--admin-bg-primary);
+  transition: border-color var(--admin-transition-fast), box-shadow var(--admin-transition-fast);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input::placeholder {
+  color: var(--admin-text-tertiary);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 3px var(--admin-primary-light);
+}
+
+.inputError {
+  border-color: var(--admin-error);
+}
+
+.inputError:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+/* ── Toggle ──────────────────────────────────────────── */
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--admin-space-3);
+}
+
+.toggleLabel {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toggleInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggleTrack {
+  display: block;
+  width: 44px;
+  height: 24px;
+  background-color: var(--admin-border-medium);
+  border-radius: var(--admin-radius-full);
+  transition: background-color var(--admin-transition-base);
+}
+
+.toggleTrack::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background-color: white;
+  border-radius: 50%;
+  box-shadow: var(--admin-shadow-xs);
+  transition: transform var(--admin-transition-base);
+}
+
+.toggleInput:checked + .toggleTrack {
+  background-color: var(--admin-primary);
+}
+
+.toggleInput:checked + .toggleTrack::after {
+  transform: translateX(20px);
+}
+
+/* ── Slider ──────────────────────────────────────────── */
+.sliderHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sliderValue {
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  color: var(--admin-primary);
+}
+
+.slider {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--admin-primary);
+  cursor: pointer;
+}
+
+.sliderTicks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--admin-space-1);
+}
+
+.sliderTicks span {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-text-tertiary);
+}
+
+/* ── Feature chips ───────────────────────────────────── */
+.featuresGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--admin-space-2);
+}
+
+.featureChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-space-1);
+  padding: var(--admin-space-1) var(--admin-space-3);
+  border: 1px solid var(--admin-border-medium);
+  border-radius: var(--admin-radius-full);
+  background-color: var(--admin-bg-primary);
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.featureChip:hover {
+  border-color: var(--admin-primary);
+  color: var(--admin-primary);
+}
+
+.featureChipSelected {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-space-1);
+  padding: var(--admin-space-1) var(--admin-space-3);
+  border: 1px solid var(--admin-primary);
+  border-radius: var(--admin-radius-full);
+  background-color: var(--admin-primary-light);
+  color: var(--admin-primary);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.featureChipSelected:hover {
+  background-color: var(--admin-primary-light);
+  opacity: 0.85;
+}
+
+/* ── Note card ───────────────────────────────────────── */
+.noteCard {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--admin-space-2);
+  background-color: var(--admin-info-bg);
+  border: 1px solid #93C5FD;
+  border-radius: var(--admin-radius-lg);
+  padding: var(--admin-space-3) var(--admin-space-4);
+}
+
+.noteIcon {
+  color: var(--admin-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.noteText {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-primary-dark);
+  line-height: var(--admin-leading-relaxed);
+  margin: 0;
+}
+
+/* ── Static info mini-cards ──────────────────────────── */
+.infoCardRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--admin-space-4);
+}
+
+.infoMiniCard {
+  background-color: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-light);
+  border-radius: var(--admin-radius-xl);
+  padding: var(--admin-space-4) var(--admin-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-1);
+}
+
+.infoMiniLabel {
+  font-size: var(--admin-text-xs);
+  font-weight: var(--admin-font-semibold);
+  color: var(--admin-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.infoMiniValue {
+  font-size: var(--admin-text-lg);
+  font-weight: var(--admin-font-bold);
+  color: var(--admin-text-primary);
+}
+
+.infoMiniSub {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-text-secondary);
+}
+
+/* ── Error messages ──────────────────────────────────── */
+.errorMessage {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-error);
+}
+
+.formBanner {
+  background-color: rgba(239, 68, 68, 0.08);
+  border-left: 3px solid var(--admin-error);
+  color: #b91c1c;
+  padding: var(--admin-space-3) var(--admin-space-4);
+  font-size: var(--admin-text-sm);
+  border-radius: 0 var(--admin-radius-md) var(--admin-radius-md) 0;
+}
+
+/* ── Form Actions ─────────────────────────────────────── */
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--admin-space-3);
+  padding-top: var(--admin-space-2);
+}
+
+.cancelButton {
+  height: 38px;
+  padding: 0 var(--admin-space-4);
+  border: 1px solid var(--admin-border-medium);
+  border-radius: var(--admin-radius-md);
+  background-color: var(--admin-bg-primary);
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.cancelButton:hover {
+  border-color: var(--admin-text-secondary);
+  color: var(--admin-text-primary);
+}
+
+.submitButton {
+  height: 38px;
+  padding: 0 var(--admin-space-5);
+  border: none;
+  border-radius: var(--admin-radius-md);
+  background-color: var(--admin-primary);
+  color: var(--admin-text-white);
+  font-size: var(--admin-text-sm);
+  font-weight: var(--admin-font-medium);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: var(--admin-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--admin-shadow-sm);
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ── Loading / Error States ──────────────────────────── */
+.loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--admin-space-12);
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--admin-border-light);
+  border-top-color: var(--admin-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorText {
+  color: #b91c1c;
+  font-size: var(--admin-text-sm);
+  margin: 0;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .formLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .infoCardRow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pageHeaderActions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .formActions {
+    flex-direction: column-reverse;
+  }
+
+  .cancelButton,
+  .submitButton {
+    width: 100%;
+    justify-content: center;
+  }
+}
